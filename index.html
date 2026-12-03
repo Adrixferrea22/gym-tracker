@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gym Tracker">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Gym Tracker</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">GT</div>
+      <div class="brand-copy"><strong>GYM TRACKER</strong><span>YOUR PROGRESS. YOUR DATA.</span></div>
+      <button class="icon-btn" id="exportBtn" aria-label="Exportar datos" title="Exportar datos">↥</button>
+    </header>
+
+    <main>
+      <section class="view active" id="dashboardView">
+        <div class="eyebrow">TU RESUMEN</div>
+        <div class="hero-row">
+          <div><div class="muted small">PESO ACTUAL</div><div class="hero-number" id="currentWeight">—<small> kg</small></div><div class="muted small" id="weightChange">Registra tu primer peso</div></div>
+          <button class="primary-btn compact" data-go="weight">+ Peso</button>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">▣</span><strong id="weekCount">0</strong><span>Entrenos esta semana</span></article>
+          <article class="stat-card"><span class="stat-icon">↗</span><strong id="prCount">0</strong><span>Récords personales</span></article>
+        </div>
+        <div class="section-heading"><h2>Último entrenamiento</h2><span class="muted small" id="lastWorkoutDate">—</span></div>
+        <article class="panel" id="lastWorkout"><div class="empty-state">Todavía no hay entrenamientos registrados.</div></article>
+        <div class="section-heading"><h2>Acceso rápido</h2></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="routines"><span>＋</span><b>Registrar entreno</b><small>Elige una rutina</small></button>
+          <button class="quick-card" data-go="weight"><span>⌁</span><b>Registrar peso</b><small>Actualiza tu evolución</small></button>
+        </div>
+      </section>
+
+      <section class="view" id="routinesView">
+        <div class="eyebrow">ENTRENAMIENTO</div><h1>Mis rutinas</h1>
+        <p class="muted">Selecciona una rutina para registrar los ejercicios, las series, las repeticiones y las cargas.</p>
+        <div id="routineList" class="routine-list"></div>
+      </section>
+
+      <section class="view" id="sessionView">
+        <button class="back-btn" id="backRoutines">← Rutinas</button>
+        <div class="eyebrow">ENTRENAMIENTO EN CURSO</div>
+        <h1 id="sessionTitle">Rutina</h1>
+        <div id="sessionExercises"></div>
+        <button class="secondary-btn add-exercise" id="addExercise">＋ Añadir ejercicio</button>
+        <button class="primary-btn full" id="finishWorkout">Guardar entrenamiento</button>
+      </section>
+
+      <section class="view" id="weightView">
+        <div class="eyebrow">SEGUIMIENTO CORPORAL</div><h1>Mi peso</h1>
+        <article class="panel">
+          <label for="weightInput">Nuevo registro (kg)</label>
+          <div class="weight-entry"><input id="weightInput" type="number" inputmode="decimal" step="0.1" min="1" max="500" placeholder="Ej. 82,4"><button class="primary-btn" id="saveWeight">Guardar</button></div>
+          <label for="weightDate">Fecha</label><input id="weightDate" type="date">
+        </article>
+        <div class="section-heading"><h2>Evolución</h2><span class="muted small">Historial de peso</span></div>
+        <article class="panel chart-panel"><canvas id="weightChart" height="190"></canvas><div class="chart-legend"><span>● Peso corporal (kg)</span></div></article>
+        <div class="section-heading"><h2>Registros</h2></div>
+        <div id="weightHistory" class="history-list"></div>
+      </section>
+
+      <section class="view" id="historyView">
+        <div class="eyebrow">TU ACTIVIDAD</div><h1>Historial</h1>
+        <div id="workoutHistory" class="history-list"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="dashboard"><span>⌂</span>Inicio</button>
+      <button class="tab" data-tab="routines"><span>✣</span>Rutinas</button>
+      <button class="tab" data-tab="weight"><span>⌁</span>Peso</button>
+      <button class="tab" data-tab="history"><span>◷</span>Historial</button>
+    </nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
